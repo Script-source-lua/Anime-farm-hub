@@ -1,0 +1,95 @@
+
+-- Anime Pixel Legends Style Simulator
+-- Roblox Studio starter GUI
+-- For your own game only
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "AnimeFarmGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(260, 330)
+frame.Position = UDim2.new(0, 20, 0.35, 0)
+frame.BackgroundColor3 = Color3.fromRGB(28, 28, 40)
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 42)
+title.BackgroundTransparency = 1
+title.Text = "ANIME FARM HUB"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextScaled = true
+title.Parent = frame
+
+local status = Instance.new("TextLabel")
+status.Position = UDim2.fromOffset(10, 45)
+status.Size = UDim2.new(1, -20, 0, 30)
+status.BackgroundTransparency = 1
+status.Text = "Status: Ready"
+status.TextColor3 = Color3.fromRGB(100, 255, 150)
+status.TextScaled = true
+status.Parent = frame
+
+local features = {
+    "Auto Farm",
+    "Auto Collect",
+    "Auto Summon",
+    "Auto Upgrade",
+    "Equip Best Hero"
+}
+
+local enabled = {}
+
+local function createButton(name, index)
+    enabled[name] = false
+
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -20, 0, 40)
+    button.Position = UDim2.fromOffset(10, 82 + (index - 1) * 46)
+    button.BackgroundColor3 = Color3.fromRGB(65, 65, 85)
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.TextScaled = true
+    button.Text = name .. ": OFF"
+    button.Parent = frame
+
+    Instance.new("UICorner", button)
+
+    button.MouseButton1Click:Connect(function()
+        enabled[name] = not enabled[name]
+
+        button.Text = name .. ": " ..
+            (enabled[name] and "ON" or "OFF")
+
+        button.BackgroundColor3 = enabled[name]
+            and Color3.fromRGB(35, 145, 85)
+            or Color3.fromRGB(65, 65, 85)
+
+        status.Text = "Status: " .. name ..
+            (enabled[name] and " enabled" or " disabled")
+    end)
+end
+
+for index, name in ipairs(features) do
+    createButton(name, index)
+end
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(1, -20, 0, 35)
+close.Position = UDim2.fromOffset(10, 315)
+close.Text = "CLOSE"
+close.TextScaled = true
+close.BackgroundColor3 = Color3.fromRGB(160, 55, 55)
+close.TextColor3 = Color3.new(1, 1, 1)
+close.Parent = frame
+
+close.MouseButton1Click:Connect(function()
+    gui.Enabled = false
+end)
